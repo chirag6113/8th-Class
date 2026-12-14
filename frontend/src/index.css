@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Anek Devanagari Variable', 'Nirmala UI', system-ui, sans-serif;
+  --color-ink: #0b3a42;
+  --color-soft: #42636b;
+  --color-teal: #0a6f6c;
+  --color-teal-deep: #07524f;
+  --color-sky: #e4f2fa;
+  --color-mint: #d8f0df;
+  --color-leaf: #1f6b3d;
+  --color-amber-soft: #fdf0cf;
+  --color-line: #c3d8df;
+  --color-alert: #b3231b;
+  --color-alert-soft: #fdeae8;
+}
+
+@layer base {
+  html { font-size: 106.25%; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  html[data-size='large'] { font-size: 125%; }
+  body { @apply bg-white text-ink antialiased; line-height: 1.55; }
+  h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+  h1 { @apply text-4xl font-bold sm:text-5xl; letter-spacing: -0.015em; }
+  h2 { @apply text-2xl font-bold sm:text-3xl; letter-spacing: -0.01em; }
+  h3 { @apply text-lg font-semibold; }
+  p, li { text-wrap: pretty; }
+  button, [role='button'], summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid #f2a900; outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: #bfe6dd; }
+}
+
+/* High contrast, switched on from the header menu */
+html[data-contrast='high'] {
+  --color-ink: #000;
+  --color-soft: #1b1b1b;
+  --color-teal: #004440;
+  --color-teal-deep: #002b28;
+  --color-line: #33474c;
+  --color-sky: #fff;
+  --color-mint: #fff;
+  --color-amber-soft: #fff;
+  --color-alert-soft: #fff;
+  --color-alert: #8f0d06;
+  --color-leaf: #003d19;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-center font-semibold; padding-block: 0.7rem 0.5rem; transition: background-color 0.15s, border-color 0.15s; }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-main { @apply bg-teal text-white hover:bg-teal-deep; }
+  .btn-line { @apply border-2 border-teal bg-white text-teal hover:bg-sky; }
+  .btn-text { @apply px-3 text-teal underline decoration-2 underline-offset-4 hover:text-teal-deep; }
+  .btn-alert { @apply bg-alert text-white hover:brightness-90; }
+  .chip { @apply inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-line bg-white px-4 text-left font-medium hover:border-teal; }
+  .chip { padding-block: 0.5rem 0.3rem; }
+  .chip[aria-pressed='true'], .chip:has(input:checked) { @apply border-teal bg-teal text-white; }
+  .chip:has(:focus-visible) { outline: 3px solid #f2a900; outline-offset: 3px; }
+  .panel { @apply rounded-2xl border border-line bg-white p-5 sm:p-7; }
+  .label { @apply mb-1.5 block font-semibold; }
+  .hint { @apply text-[0.95rem] text-soft; }
+  .input { @apply block min-h-12 w-full rounded-xl border-2 border-line bg-white px-3.5 py-2 text-ink placeholder:text-[#63808a] focus:border-teal; }
+  .input[aria-invalid='true'] { @apply border-alert; }
+  .error { @apply mt-1.5 flex items-start gap-1.5 font-medium text-alert; }
+  .dots > li { @apply relative pl-5; }
+  .dots > li::before { content: ''; @apply absolute top-[0.6em] left-0 size-2 rounded-full bg-teal; }
+  .dots.no > li::before { @apply bg-alert; width: 10px; height: 3px; top: 0.75em; border-radius: 2px; }
+  .prose-page { @apply max-w-[68ch]; }
+}
+
+/* Body figure */
+.zone { fill: #fff; stroke: var(--color-ink); stroke-width: 2.5; transition: fill 0.15s; cursor: pointer; }
+.zone-hit:hover .zone { fill: #a9ddd6; }
+.zone-hit[aria-pressed='true'] .zone { fill: var(--color-teal); }
+.zone-hit[data-alert='true'][aria-pressed='true'] .zone { fill: var(--color-alert); }
+.zone-hit:focus-visible { outline: none; }
+.zone-hit:focus-visible .zone { stroke: #f2a900; stroke-width: 6; }
+
+.pulse-line { stroke-dasharray: 420; animation: draw 1.5s linear infinite; }
+@keyframes draw { from { stroke-dashoffset: 420; } to { stroke-dashoffset: -420; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition: none !important; }
+  .pulse-line { animation: none; stroke-dasharray: none; }
+}
+@media print {
+  header, footer, .no-print { display: none !important; }
+  details > * { display: block; }
+  .panel { break-inside: avoid; }
+}
+.leaflet-container { font-family: inherit; z-index: 0; }
+/* Larger text needs the room, so the full menu gives way to the menu button. */
+html[data-size='large'] .nav-full { display: none; }
+html[data-size='large'] button.nav-toggle { display: inline-flex; }
+html[data-size='large'] nav.nav-toggle { display: grid; }
+@media (max-width: 420px) {
+  html[data-size='large'] header .text-lg { font-size: 0.88rem; }
+}
